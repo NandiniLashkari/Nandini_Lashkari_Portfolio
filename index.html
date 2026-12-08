@@ -76,19 +76,18 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 .rv{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.3,.4,1)}
 .in .rv{opacity:1;transform:none}
 .in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}
-@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;height:44svh;top:0;z-index:5;background:var(--ch);transition:background-color .8s}.chs{grid-row:2}.chap{min-height:auto;padding:56px 20px 70px}.bubble{top:auto;bottom:62%;font-size:18px;max-width:280px}.disc{width:min(60%,300px)}.poke{display:none}}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;height:52svh;top:0;z-index:5;background:var(--ch);transition:background-color .8s}.chs{grid-row:2}.chap{min-height:auto;padding:56px 20px 70px}.hopper{inset:72px 34% 10px 6%}.bubble{top:78px;left:auto;right:12px;margin:0;width:44%;max-width:none;font-size:16px;padding:10px 12px;min-height:0;border-radius:16px;box-shadow:3px 3px 0 var(--ink)}.bubble::after{left:-9px;bottom:auto;top:22px;width:16px;height:16px;border-right:0;border-bottom:2.5px solid var(--ink);border-left:2.5px solid var(--ink);transform:rotate(45deg)}.disc{width:min(52%,260px);left:6%}.ground{left:20%;width:30%}.poke,.arhint{display:none!important}.arbtn{left:auto;right:12px;transform:none;bottom:12px;min-height:40px;padding:0 14px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}}
 </style>
 <main class="story">
 <div class="stage" id="stage" aria-hidden="true">
   <div class="disc" id="disc"></div><div class="ground"></div>
   <div class="hopper" id="hopper">
     <!-- Your avatar: assets/avatar.glb -->
-    <model-viewer id="avatar" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" disable-pan min-camera-orbit="-Infinity 84deg auto" max-camera-orbit="Infinity 84deg auto" src="assets/avatar.glb" alt="" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" autoplay camera-orbit="0deg 84deg auto" field-of-view="26deg" interpolation-decay="120" shadow-intensity="0"><button slot="ar-button" class="arbtn" type="button">See me in your room</button></model-viewer>
+    <model-viewer id="avatar" ar-placement="floor" ar-scale="fixed" disable-pan min-camera-orbit="-Infinity 84deg auto" max-camera-orbit="Infinity 84deg auto" src="assets/avatar.glb" alt="" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" autoplay camera-orbit="0deg 84deg auto" field-of-view="26deg" interpolation-decay="120" shadow-intensity="0"><button slot="ar-button" class="arbtn" type="button">See me in your room</button></model-viewer>
     <div class="stub">NL</div>
   </div>
   <div class="bubble" id="bubble" title="Click me"></div>
   <span class="poke">psst, click my speech bubble</span>
-  <span class="arhint" id="arhint">Open this site on your phone to put me in your room</span>
 </div>
 
 <div class="chs">
@@ -97,7 +96,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
   <span class="kick rv">hello, welcome in</span>
   <h1 class="rv" style="font-size:clamp(54px,8.4vw,120px);line-height:.88">Nandini<br>Lashkari</h1>
   <p class="big rv">XR developer and researcher. I build AR and VR you can step into, and teach computers to rebuild the 3D world from video.</p>
-  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#c3">Skip to my work</a><a class="btn ghost" href="ar.html">Try my AR portfolio</a><a class="btn ghost" href="#c6">Say hi</a></div>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#c3">Skip to my work</a><a class="btn ghost" href="#c6">Say hi</a></div>
 </section>
 
 <style>
@@ -208,7 +207,7 @@ footer{padding:22px max(5vw,20px);font-size:14px;display:flex;justify-content:sp
   <h2 class="rv">Let's build something you can step into.</h2>
   <p class="big rv">Open to XR and software internships, part-time roles and research collaborations, and always happy to help a team try AR or VR.</p>
   <div class="mail rv"><a href="mailto:nlashkari30@gmail.com">nlashkari30@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
-  <div class="links rv"><a class="btn ghost" href="https://linkedin.com/in/nandini-lashkari-861197252" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/NandiniLashkari" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="assets/Nandini Lashkari Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn ghost" href="ar.html">AR portfolio</a></div>
+  <div class="links rv"><a class="btn ghost" href="https://linkedin.com/in/nandini-lashkari-861197252" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/NandiniLashkari" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="assets/Nandini Lashkari Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
 </section>
 <footer><span>© 2026 Nandini Lashkari</span><span>Dublin, Ireland</span></footer>
 </div>
@@ -279,7 +278,9 @@ const moveAt=i=>{try{const d=av.duration||0;if(d>0){av.currentTime=(i*d/6)%d;av.
 const hop=()=>{if(calm)return;hopper.classList.remove('hop');void hopper.offsetWidth;hopper.classList.add('hop')};
 const backup="/_blob/265c3cd968d766132c6182003bf833b9";
 av.addEventListener('error',()=>{if(backup.indexOf('AVATAR_')<0&&av.src.indexOf(backup)<0)av.src=backup;else stage.classList.add('nomodel')});
-av.addEventListener('load',()=>{stage.classList.remove('nomodel');stage.classList.toggle('noar',!av.canActivateAR&&matchMedia('(hover:hover)').matches);hop();moveAt(Math.max(cur,0))});
+/* AR on iPhone only: the button appears once assets/avatar.usdz exists (make it with Reality Converter so the animation is kept) */
+fetch('assets/avatar.usdz',{method:'HEAD'}).then(r=>{if(r.ok){av.setAttribute('ios-src','assets/avatar.usdz');av.setAttribute('ar-modes','quick-look');av.setAttribute('ar','')}}).catch(()=>{});
+av.addEventListener('load',()=>{stage.classList.remove('nomodel');hop();moveAt(Math.max(cur,0))});
 
 /* chapters */
 const chaps=[...document.querySelectorAll('.chap')],dots=document.getElementById('dots');
