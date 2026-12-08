@@ -1,727 +1,315 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nandini Lashkari | Immersive Technology Developer</title>
-    
-    <!-- 
-        Tailwind CSS CDN - MUST be loaded first to apply classes. 
-    -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Configure Tailwind colors/theme once the library is loaded -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'gray-900': '#0A0A1F', // Deep Midnight Blue/Black
-                        'gray-800': '#1A1A3A',
-                        'blue-500': '#00F2F7', // Electric Cyan
-                    },
-                }
-            }
-        }
-    </script>
-    
-    <!-- Three.js for 3D Background - Loaded second -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    
-    <!-- Custom Styles -->
-    <style>
-        .active-nav {
-            font-weight: 600;
-            color: #00F2F7; /* Electric Cyan */
-            border-bottom: 2px solid #00F2F7;
-        }
-        .tab-btn.active {
-            border-bottom-color: #00F2F7;
-            color: #00F2F7;
-            font-weight: 600;
-        }
-        .section-content {
-            border-bottom: 1px solid #1A1A3A; /* Darker Gray-800 for subtle dividers */
-            position: relative; 
-            z-index: 10;
-        }
-        /* Neon Glow Effect on Cards */
-        .neon-shadow {
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 10px rgba(0, 242, 247, 0.05);
-        }
-        .neon-shadow:hover {
-            box-shadow: 0 0 15px rgba(0, 242, 247, 0.4), 0 0 5px rgba(0, 242, 247, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        /* Style for the 3D background container */
-        #three-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none; /* Allows clicks to pass through to content */
-            opacity: 0.15; /* Keep it subtle */
-        }
-        /* Custom Logo Style */
-        .custom-logo {
-            font-family: monospace;
-            display: flex;
-            align-items: center;
-            letter-spacing: 0.1em;
-        }
-        
-        .header-logo-image {
-            height: 3.5rem; /* h-14 (56px) for larger logo */
-            width: auto;
-            /* Optional: Add a subtle glow/shadow to match the theme */
-            filter: drop-shadow(0 0 5px rgba(0, 242, 247, 0.5)); 
-        }
-
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nandini Lashkari, XR Developer</title>
+<meta name="claude:search" content="An animated, scroll-driven story portfolio for an XR developer. Her 3D avatar stays on screen, turns toward each chapter and talks to visitors in speech bubbles while each chapter changes colour. Flip cards for projects, counting research numbers, a level-based journey and a confetti contact finale. Similar to a guided tour or game-style personal site.">
+<meta name="description" content="Nandini Lashkari: XR developer and researcher, MSc Computer Science (AR/VR) at Trinity College Dublin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* VOICE: friendly guided tour: she walks you through her world, chapter by chapter.
+   IDEA: a story you scroll through, like a game with a guide character who reacts to where you are.
+   PICTURE: her 3D avatar on a sticky stage that turns, hops and talks in speech bubbles as each chapter arrives.
+   COLOUR and TYPE: one flat colour per chapter (sky, mint, butter, lilac, rose, ink); Archivo extra-wide for headings, Patrick Hand for her speech.
+   LAYOUT: story chapters on the left, sticky avatar stage on the right; on phones the stage sits on top. */
+:root{color-scheme:light;--ch:#9fd3ff;--ink:#16131f;--paper:#ffffff;--mute:#4a4558;--line:rgba(22,19,31,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ch);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease}
+body.dark{--ink:#f4f1fb;--mute:#c9c3da;--line:rgba(255,255,255,.18);--paper:#28243a}
+h1,h2,h3{margin:0;line-height:1;text-wrap:balance;font-stretch:125%;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,64px)}h3{font-size:20px;font-stretch:110%;font-weight:800;line-height:1.15}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:800 15.5px Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:2.5px solid var(--ink);background:var(--ink);color:var(--ch);cursor:pointer;transition:transform .2s}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-gray-900 font-sans text-gray-100 leading-relaxed">
+<body>
 
-    <!-- 3D Animated Background Container -->
-    <div id="three-bg"></div>
-    
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm border-b border-gray-800 py-4">
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center">
-                <!-- Logo: Stylized "NL DEV" -->
-                <div class="custom-logo">
-                    <!-- Path confirmed by user for GitHub Pages structure -->
-                    <img 
-                        src="assets/logo_1.png" 
-                        alt="Nandini Lashkari Official Logo" 
-                        class="header-logo-image"
-                        onerror="this.onerror=null; this.src='https://placehold.co/150x56/1A1A3A/00F2F7?text=NL+Logo';"
-                    >
-                </div>
-                <!-- Navigation Links -->
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-6">
-                        <a href="#home" class="nav-link px-3 py-2 rounded-md text-lg font-medium text-gray-300 hover:text-blue-500 transition-colors" data-section="home">Home</a>
-                        <a href="#projects" class="nav-link px-3 py-2 rounded-md text-lg font-medium text-gray-300 hover:text-blue-500 transition-colors" data-section="projects">Projects</a>
-                        <a href="#skills" class="nav-link px-3 py-2 rounded-md text-lg font-medium text-gray-300 hover:text-blue-500 transition-colors" data-section="skills">Skills</a>
-                        <a href="#career" class="nav-link px-3 py-2 rounded-md text-lg font-medium text-gray-300 hover:text-blue-500 transition-colors" data-section="career">Career</a>
-                        <a href="#contact" class="nav-link px-3 py-2 rounded-md text-lg font-medium text-gray-300 hover:text-blue-500 transition-colors" data-section="contact">Contact</a>
-                    </div>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
-                        <span class="sr-only">Open main menu</span>
-                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </nav>
-        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/90 border-t border-gray-800">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="nav-link mobile block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-500 hover:bg-gray-800" data-section="home">Home</a>
-                <a href="#projects" class="nav-link mobile block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-500 hover:bg-gray-800" data-section="projects">Projects</a>
-                <a href="#skills" class="nav-link mobile block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-500 hover:bg-gray-800" data-section="skills">Skills</a>
-                <a href="#career" class="nav-link mobile block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-500 hover:bg-gray-800" data-section="career">Career</a>
-                <a href="#contact" class="nav-link mobile block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-500 hover:bg-gray-800" data-section="contact">Contact</a>
-            </div>
-        </div>
-    </header>
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font:900 18px Archivo,sans-serif;font-stretch:125%;text-decoration:none;margin-right:auto}
+.dots{display:flex;gap:6px;background:var(--paper);padding:8px 10px;border-radius:999px;border:2px solid var(--ink)}
+.dots a{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:block;transition:background .3s,transform .3s}
+.dots a.on{background:var(--ink);transform:scale(1.25)}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+.prog{position:fixed;left:0;top:0;height:5px;background:var(--ink);z-index:41;width:0}
+</style>
+<div class="prog" id="prog"></div>
+<header class="top">
+  <a class="logo" href="#c1">Nandini</a>
+  <nav class="dots" id="dots" aria-label="Chapters"></nav>
+  <a class="btn" href="assets/Nandini Lashkari Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+</header>
 
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.stage{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1;display:grid;place-items:center;overflow:hidden}
+.disc{position:absolute;width:min(78%,520px);aspect-ratio:1;border-radius:50%;background:var(--paper);opacity:.55;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.stage .ground{position:absolute;bottom:7%;width:44%;height:5%;border-radius:50%;background:var(--ink);opacity:.18;filter:blur(6px)}
+.hopper{position:absolute;inset:8% 4% 4%;transform-origin:50% 100%}
+.hopper.hop{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{30%{transform:translateY(-4%) scaleY(1.04)}60%{transform:translateY(0) scaleY(.97)}}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.nomodel model-viewer{display:none}
+.stub{display:none;position:absolute;inset:0;place-items:center;font:900 90px Archivo,sans-serif;font-stretch:125%}.nomodel .stub{display:grid}
+.bubble{position:absolute;top:13%;left:6%;right:6%;margin:0 auto;max-width:330px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px;font:400 21px/1.3 "Patrick Hand",cursive;box-shadow:5px 5px 0 var(--ink);z-index:2;min-height:62px;cursor:pointer}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;width:22px;height:22px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.bubble .car{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.arbtn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);min-height:46px;padding:0 20px;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:800 15px Archivo,sans-serif;font-stretch:110%;box-shadow:4px 4px 0 var(--ink);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.arbtn::before{content:"";width:18px;height:18px;border:2.5px solid currentColor;border-radius:4px;transform:rotate(45deg) scale(.8)}
+.arhint{position:absolute;bottom:3%;right:4%;font:400 15px "Patrick Hand",cursive;color:var(--ink);opacity:.7;display:none}
+.stage.noar .arhint{display:block}.stage.noar .poke{left:4%}
+.poke{position:absolute;bottom:3%;font:400 17px "Patrick Hand",cursive;color:var(--ink);opacity:.8}
+.chs{grid-column:1;grid-row:1}
+.chap{min-height:100svh;padding:120px max(5vw,20px) 90px;display:flex;flex-direction:column;justify-content:center}
+.kick{font:400 24px "Patrick Hand",cursive;margin-bottom:10px;display:block}
+.chap p.big{font-size:clamp(19px,1.8vw,22px);max-width:34ch;margin:22px 0 0}
+.rv{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.3,.4,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;height:44svh;top:0;z-index:5;background:var(--ch);transition:background-color .8s}.chs{grid-row:2}.chap{min-height:auto;padding:56px 20px 70px}.bubble{top:auto;bottom:62%;font-size:18px;max-width:280px}.disc{width:min(60%,300px)}.poke{display:none}}
+</style>
+<main class="story">
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="disc" id="disc"></div><div class="ground"></div>
+  <div class="hopper" id="hopper">
+    <!-- Your avatar: assets/avatar.glb -->
+    <model-viewer id="avatar" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" disable-pan min-camera-orbit="-Infinity 84deg auto" max-camera-orbit="Infinity 84deg auto" src="assets/avatar.glb" alt="" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" autoplay camera-orbit="0deg 84deg auto" field-of-view="26deg" interpolation-decay="120" shadow-intensity="0"><button slot="ar-button" class="arbtn" type="button">See me in your room</button></model-viewer>
+    <div class="stub">NL</div>
+  </div>
+  <div class="bubble" id="bubble" title="Click me"></div>
+  <span class="poke">psst, click my speech bubble</span>
+  <span class="arhint" id="arhint">Open this site on your phone to put me in your room</span>
+</div>
 
-        <!-- Home/Hero Section -->
-        <section id="home" class="section-content min-h-[calc(100vh-4rem)] flex items-center py-16">
-            <div class="w-full flex flex-col lg:flex-row items-center lg:items-start space-y-8 lg:space-y-0 lg:space-x-16">
-                
-                <!-- Profile Photo -->
-                <div class="flex-shrink-0 mt-8 lg:mt-0">
-                    <img 
-                        src="assets/Photo 1.JPG" 
-                        alt="Nandini Lashkari Profile"
-                        class="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover border-4 border-blue-500 shadow-2xl shadow-blue-500/50 transform transition-transform hover:scale-105"
-                        onerror="this.onerror=null; this.src='https://placehold.co/200x200/1A1A3A/00F2F7?text=NL';"
-                    >
-                </div>
-                
-                <!-- Text Content -->
-                <div>
-                    <h1 class="text-6xl md:text-8xl font-extrabold text-white leading-tight">NANDINI LASHKARI</h1>
-                    <h2 class="text-4xl md:text-5xl font-semibold text-blue-500 mt-2 tracking-wide">Immersive Technology Developer</h2>
-                    <p class="mt-6 text-2xl max-w-5xl text-gray-300">
-                        Developer specializing in AR, VR, and WebGL, with hands-on experience in Unity, Vuforia, and AI integration. I transform complex concepts into functional, immersive applications for industry and research, bridging the gap between digital and physical realities.
-                    </p>
-                    <div class="mt-10 flex flex-wrap gap-4">
-                        <a href="assets/Nandini Lashkari Resume.pdf" download class="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-500/50">
-                            Resume 
-                        </a>
-                        <!-- New GitHub Button -->
-                        <a href="https://github.com/NandiniLashkari" target="_blank" class="inline-block bg-gray-800 text-blue-400 font-semibold px-6 py-3 rounded-lg border border-blue-500/50 hover:bg-gray-700 transition-colors">
-                            GitHub
-                        </a>
-                        <a href="https://linkedin.com/in/nandini-lashkari-861197252" target="_blank" class="inline-block bg-gray-800 text-blue-400 font-semibold px-6 py-3 rounded-lg border border-blue-500/50 hover:bg-gray-700 transition-colors">
-                            LinkedIn
-                        </a>
-                        <a href="mailto:nlashkari30@gmail.com" class="inline-block bg-gray-800 text-blue-400 font-semibold px-6 py-3 rounded-lg border border-blue-500/50 hover:bg-gray-700 transition-colors">
-                            Email
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="chs">
 
-        <!-- Projects Section -->
-        <section id="projects" class="section-content py-16">
-            <h2 class="text-4xl font-bold text-white mb-2">Projects</h2>
-            <p class="text-lg text-gray-400 mb-10">A selection of my most impactful immersive and AI projects. Click "View Details" to explore the technology stack and solution in depth.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col transition-all duration-300 neon-shadow">
-                    <div class="p-6 flex-grow">
-                        <h3 class="text-2xl font-semibold text-blue-400">AI InterviewBot</h3>
-                        <p class="mt-3 text-gray-300">A realistic virtual interview environment with a 3D avatar and Gemini API to prepare students with dynamic, resume-based questions.</p>
-                    </div>
-                    <div class="p-6 border-t border-gray-700">
-                        <button class="open-modal text-blue-500 font-bold hover:text-blue-400 transition-colors" data-project="ai-bot">View Details &rarr;</button>
-                    </div>
-                </div>
+<section class="chap" id="c1" data-c="#9fd3ff" data-turn="0" data-say="Hi! I'm Nandini. Scroll down and I'll show you around my world.">
+  <span class="kick rv">hello, welcome in</span>
+  <h1 class="rv" style="font-size:clamp(54px,8.4vw,120px);line-height:.88">Nandini<br>Lashkari</h1>
+  <p class="big rv">XR developer and researcher. I build AR and VR you can step into, and teach computers to rebuild the 3D world from video.</p>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#c3">Skip to my work</a><a class="btn ghost" href="ar.html">Try my AR portfolio</a><a class="btn ghost" href="#c6">Say hi</a></div>
+</section>
 
-                <div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col transition-all duration-300 neon-shadow">
-                    <div class="p-6 flex-grow">
-                        <h3 class="text-2xl font-semibold text-blue-400">AR + IOT Controller</h3>
-                        <p class="mt-3 text-gray-300">A system to control physical appliances in real-time through Augmented Reality, merging digital commands with physical space.</p>
-                    </div>
-                    <div class="p-6 border-t border-gray-700">
-                        <button class="open-modal text-blue-500 font-bold hover:text-blue-400 transition-colors" data-project="ar-iot">View Details &rarr;</button>
-                    </div>
-                </div>
+<style>
+.does{display:grid;gap:14px;margin-top:30px;max-width:560px}
+.does div{background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center}
+.does b{display:block;font-weight:800;font-stretch:110%;font-size:18px}
+.does span{color:var(--mute);font-size:15.5px}
+.does svg{width:54px;height:54px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="chap" id="c2" data-c="#8fe3be" data-turn="-28" data-say="I build AR and VR, and on the side I do research on 3D vision. Right now I'm doing my MSc at Trinity!">
+  <span class="kick rv">chapter 2</span>
+  <h2 class="rv">What I do</h2>
+  <div class="does">
+    <div class="rv"><svg viewBox="0 0 54 54"><rect x="6" y="16" width="42" height="22" rx="10"/><circle cx="19" cy="27" r="5"/><circle cx="35" cy="27" r="5"/></svg><p style="margin:0"><b>Build XR</b><span>AR that guides your hands, VR that helps people train and recover. Unity, Unreal Engine 5, Meta Quest.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 54 54"><path d="M8 40 L20 18 L30 32 L38 22 L48 40 Z"/><circle cx="40" cy="12" r="4"/></svg><p style="margin:0"><b>Research 3D vision</b><span>Faster 3D reconstruction from video with COLMAP, ORB features and optical flow.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 54 54"><path d="M10 14h34v20H24l-10 8v-8h-4z"/><path d="M18 22h18M18 28h10"/></svg><p style="margin:0"><b>Add AI that talks back</b><span>LLM characters and coaches with Gemini, Convai and Python backends.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 54 54"><path d="M27 6 L32 20 L46 20 L35 29 L39 44 L27 35 L15 44 L19 29 L8 20 L22 20 Z"/></svg><p style="margin:0"><b>Lead</b><span>Vice Chair of the IEEE Student Branch at Trinity College Dublin.</span></p></div>
+  </div>
+</section>
 
-                <div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col transition-all duration-300 neon-shadow">
-                    <div class="p-6 flex-grow">
-                        <h3 class="text-2xl font-semibold text-blue-400">VR Interior Design App (WebGL)</h3>
-                        <p class="mt-3 text-gray-300">An immersive VR walkthrough built with Unity WebGL, allowing users to explore and customize interior layouts in real-time.</p>
-                    </div>
-                    <div class="p-6 border-t border-gray-700">
-                        <button class="open-modal text-blue-500 font-bold hover:text-blue-400 transition-colors" data-project="vr-design">View Details &rarr;</button>
-                    </div>
-                </div>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);font:800 14.5px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--ch)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.flip{perspective:1000px;min-height:300px;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.flip .inner{position:relative;width:100%;height:100%;min-height:300px;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column}
+.front .cov{flex:1;display:grid;place-items:center;padding:16px;position:relative;overflow:hidden}
+.front .cov img,.front .cov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.front .cov span{font:900 clamp(26px,2.6vw,32px)/1 Archivo,sans-serif;font-stretch:125%;text-align:center;color:#16131f}
+.front .lab{background:var(--paper);padding:14px 16px;border-top:2.5px solid var(--ink)}
+.front .lab small{display:block;color:var(--mute);font-size:13.5px;font-weight:600}
+.front .tap{position:absolute;right:12px;top:12px;font:400 17px "Patrick Hand",cursive;background:var(--paper);padding:2px 10px;border-radius:999px;border:2px solid var(--ink);color:var(--ink)}
+.back{transform:rotateY(180deg);background:var(--paper);padding:18px;gap:8px;font-size:14.5px;overflow:auto}
+.back p{margin:0}.back .role{font:400 18px/1.25 "Patrick Hand",cursive}
+.back ul{list-style:none;padding:0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:5px}.back li{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink)}
+.back .lk{display:flex;gap:12px;font-weight:800}
+</style>
+<section class="chap" id="c3" data-c="#ffe17d" data-turn="-34" data-say="These are my builds! Tap any card to flip it and see exactly what I did.">
+  <span class="kick rv">chapter 3</span>
+  <h2 class="rv">Things I've built</h2>
+  <div class="tabs rv" id="tabs" role="group" aria-label="Filter projects"></div>
+  <div class="deck" id="deck"></div>
+</section>
 
-                <div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col transition-all duration-300 neon-shadow">
-                    <div class="p-6 flex-grow">
-                        <h3 class="text-2xl font-semibold text-blue-400">Comprehensive AR Platform</h3>
-                        <p class="mt-3 text-gray-300">A single platform integrating four different AR types (e.g., Model Target, Area Target) with a seamless UI using Unity and Vuforia.</p>
-                    </div>
-                    <div class="p-6 border-t border-gray-700">
-                        <button class="open-modal text-blue-500 font-bold hover:text-blue-400 transition-colors" data-project="ar-app">View Details &rarr;</button>
-                    </div>
-                </div>
+<style>
+.pp{background:var(--paper);border:2.5px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,30px);margin-top:24px;max-width:640px;box-shadow:6px 6px 0 var(--ink)}
+.pp .tag{display:inline-block;font-weight:800;font-size:13.5px;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--paper);margin-bottom:12px}
+.pp h3{font-size:clamp(18px,1.9vw,22px)}.pp .au{color:var(--mute);font-size:14.5px;margin:8px 0}.pp p{margin:0}
+.count{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:16px}
+.count div{font-size:14px;color:var(--mute)}.count b{display:block;font:900 clamp(30px,3.4vw,42px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--ink)}
+.pats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;max-width:640px}
+.pats span{background:var(--paper);border:2.5px dashed var(--ink);border-radius:14px;padding:10px 14px;font-size:14px}
+.pats b{display:block;font-size:15px}
+</style>
+<section class="chap" id="c4" data-c="#cdbcff" data-turn="-20" data-say="This is the nerdy bit. My CHAYAN paper makes 3D reconstruction hundreds of times faster!">
+  <span class="kick rv">chapter 4</span>
+  <h2 class="rv">Research</h2>
+  <article class="pp rv">
+    <span class="tag">Accepted, VISAPP 2027</span>
+    <h3>CHAYAN: A Multi-Cue Based Training-Free Lightweight Frame Selection Method for Efficient Structure-from-Motion</h3>
+    <div class="au">Gupta, M., Lashkari, N., Bhattacharya, S. and Sundaram, S.</div>
+    <p>Picks only the video frames a 3D reconstruction needs, with no training, using ORB feature diversity, optical flow and entropy.</p>
+    <div class="count"><div><b data-n="94" data-s="%">0%</b>of frames dropped (up to)</div><div><b data-n="650" data-s="×">0×</b>faster end to end (up to)</div><div><b data-n="100" data-s="%">0%</b>of kept frames registered</div></div>
+  </article>
+  <article class="pp rv">
+    <span class="tag">Published, ICIDS 2025 (Springer)</span>
+    <h3>Augmented Reality-Based Support System for Automotive Assembly Using Unity and Vuforia</h3>
+    <p style="margin-top:8px">AR overlays anchored to real parts that guide workers through assembly. <a href="https://doi.org/10.1007/978-3-032-19300-1_34" target="_blank" rel="noopener" style="font-weight:800">Read the paper</a></p>
+  </article>
+  <div class="pats rv">
+    <span><b>AR training simulations for railway staff</b>Patent application 202521021561</span>
+    <span><b>Smart AR typing trainer keyboard</b>Patent application 202521014383</span>
+    <span><b>Digital lamp (diya) lighting circuit</b>Patent application 202421103408</span>
+  </div>
+</section>
 
-            </div>
-        </section>
+<style>
+.lv{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:600px}
+.lv li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:16px}
+.lv .n{width:64px;height:64px;border-radius:16px;background:var(--ink);color:var(--ch);display:grid;place-items:center;font:900 18px Archivo,sans-serif;font-stretch:125%;transition:background .8s}
+.lv li.now{box-shadow:6px 6px 0 var(--ink);transform:rotate(-1deg)}
+.lv small{font-weight:700;color:var(--mute)}.lv p{margin:4px 0 0;font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:620px}
+.skills span{font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px;background:var(--paper);border:2px solid var(--ink);transition:transform .2s}
+.skills span:hover{transform:translateY(-3px) rotate(-3deg)}
+</style>
+<section class="chap" id="c5" data-c="#ffb3c4" data-turn="-26" data-say="Five levels so far, and level 5 is happening right now in Dublin. Plus all the tools in my backpack!">
+  <span class="kick rv">chapter 5</span>
+  <h2 class="rv">My journey</h2>
+  <ol class="lv" id="lv"></ol>
+  <h3 class="rv" style="margin-top:44px">What's in my backpack</h3>
+  <div class="skills rv" id="skills"></div>
+</section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="section-content py-16">
-            <h2 class="text-4xl font-bold text-white mb-8">Technical Stack</h2>
-            <div class="space-y-8 bg-gray-800 p-6 md:p-10 rounded-xl border border-blue-500/50 shadow-lg shadow-blue-900/50">
-                <div class="flex flex-col md:flex-row md:space-x-10">
-                    <h3 class="text-xl font-semibold text-blue-400 mb-3 md:mb-0 w-full md:w-1/4 flex-shrink-0">Immersive Tech</h3>
-                    <div class="flex flex-wrap gap-3 w-full md:w-3/4">
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">Unity 3D</span>
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">Vuforia</span>
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">AR Foundation</span>
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">MRTK</span>
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">Meta SDK</span>
-                        <span class="bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700">Unreal Engine</span>
-                    </div>
-                </div>
-                
-                <div class="border-t border-gray-700/50 pt-8 flex flex-col md:flex-row md:space-x-10">
-                    <h3 class="text-xl font-semibold text-blue-400 mb-3 md:mb-0 w-full md:w-1/4 flex-shrink-0">Web & 3D</h3>
-                    <div class="flex flex-wrap gap-3 w-full md:w-3/4">
-                        <span class="bg-gray-700 text-gray-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-gray-600">WebGL</span>
-                        <span class="bg-gray-700 text-gray-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-gray-600">three.js</span>
-                        <span class="bg-gray-700 text-gray-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-gray-600">Blender</span>
-                        <span class="bg-gray-700 text-gray-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-gray-600">Maya</span>
-                        <span class="bg-gray-700 text-gray-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-gray-600">Postman</span>
-                    </div>
-                </div>
-                
-                <div class="border-t border-gray-700/50 pt-8 flex flex-col md:flex-row md:space-x-10">
-                    <h3 class="text-xl font-semibold text-blue-400 mb-3 md:mb-0 w-full md:w-1/4 flex-shrink-0">Languages & AI</h3>
-                    <div class="flex flex-wrap gap-3 w-full md:w-3/4">
-                        <span class="bg-green-600/20 text-green-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-green-700">C#</span>
-                        <span class="bg-green-600/20 text-green-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-green-700">Python</span>
-                        <span class="bg-green-600/20 text-green-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-green-700">C / C++</span>
-                        <span class="bg-green-600/20 text-green-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-green-700">TensorFlow / YOLO</span>
-                        <span class="bg-green-600/20 text-green-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-green-700">ML Algorithms</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<style>
+#c6 h2{font-size:clamp(40px,6vw,80px);max-width:12ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;font:900 clamp(18px,2.4vw,26px) Archivo,sans-serif;font-stretch:110%}
+.mail a{overflow-wrap:anywhere;text-underline-offset:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+footer{padding:22px max(5vw,20px);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+</style>
+<section class="chap" id="c6" data-c="#1d1a2e" data-dark="1" data-turn="0" data-say="That's the tour! Want to build something together? I'd love to hear from you.">
+  <span class="kick rv">the end (for now)</span>
+  <h2 class="rv">Let's build something you can step into.</h2>
+  <p class="big rv">Open to XR and software internships, part-time roles and research collaborations, and always happy to help a team try AR or VR.</p>
+  <div class="mail rv"><a href="mailto:nlashkari30@gmail.com">nlashkari30@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+  <div class="links rv"><a class="btn ghost" href="https://linkedin.com/in/nandini-lashkari-861197252" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/NandiniLashkari" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="assets/Nandini Lashkari Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn ghost" href="ar.html">AR portfolio</a></div>
+</section>
+<footer><span>© 2026 Nandini Lashkari</span><span>Dublin, Ireland</span></footer>
+</div>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-        <!-- Career & Contributions Section -->
-        <section id="career" class="section-content py-16">
-            <h2 class="text-4xl font-bold text-white mb-8">Career & Contributions</h2>
-            
-            <!-- Tab Navigation -->
-            <div class="border-b-2 border-gray-700 mb-8">
-                <nav class="flex -mb-0.5 space-x-6 overflow-x-auto" aria-label="Tabs">
-                    <button class="tab-btn active whitespace-nowrap py-3 px-1 border-b-2 font-medium text-base text-gray-400 hover:text-blue-500 border-transparent transition-colors" data-target="#tab-experience">Professional Experience</button>
-                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-base text-gray-400 hover:text-blue-500 border-transparent transition-colors" data-target="#tab-research">Research & Patents</button>
-                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-base text-gray-400 hover:text-blue-500 border-transparent transition-colors" data-target="#tab-certifications">Certifications</button>
-                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-base text-gray-400 hover:text-blue-500 border-transparent transition-colors" data-target="#tab-volunteer">Volunteer Leadership</button>
-                </nav>
-            </div>
+<script>
+{
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const projects=[
+ {t:"Shooting Gallery",y:"2026, MSc team project, Trinity",group:"MSc",big:"Pew pew!",col:"#ff9a7a",media:"",code:"",demo:"",
+  role:"I built the male and female characters on the Epic skeleton and attached the guns to their hands (team of three).",d:"A Call of Duty-style training arena in Unreal Engine 5 with static, moving, breakable and headshot targets.",tech:["Unreal Engine 5","Blueprints","IK Retargeter","Chaos Fracture"]},
+ {t:"Library of Floating Books",y:"2026, MSc Computer Graphics",group:"MSc",big:"Floating books",col:"#9fd3ff",media:"",code:"",demo:"",
+  role:"Solo build.",d:"A real-time OpenGL scene of books drifting through a library.",tech:["OpenGL","C++","GLSL"]},
+ {t:"CHAYAN",y:"2026, research internship, IIT Guwahati",group:"Research",big:"91% fewer frames",col:"#cdbcff",media:"",code:"",demo:"",
+  role:"Co-author: built and evaluated the frame selection pipeline with COLMAP.",d:"Training-free frame selection for Structure-from-Motion. Accepted at VISAPP 2027.",tech:["Python","COLMAP","ORB","Optical flow"]},
+ {t:"VR Frenkel Gait Training",y:"2026, Marwadi University",group:"Personal",big:"VR physio",col:"#8fe3be",media:"",code:"",demo:"",
+  role:"Solo build: tracking, avatar mirroring, feedback and environments.",d:"VR physiotherapy with real-time corrective feedback for Frenkel exercises.",tech:["Unity","C#","Body tracking","Meta Quest"]},
+ {t:"AR public speaking coach",y:"2025, Marwadi University",group:"Personal",big:"AR coach",col:"#ffb3c4",media:"",code:"",demo:"",
+  role:"Solo build: Unity AR front end and a Python backend with Gemini 2.5 Flash.",d:"Live AR cues on pacing and filler words, every 8–10 seconds so it never nags.",tech:["Unity","Python","Gemini"]},
+ {t:"AI InterviewBot",y:"2025, Metaverse911",group:"Internship",big:"Interview me",col:"#ffe17d",media:"",code:"",demo:"",
+  role:"Built the Unity AR guidance app and the LLM-based answer evaluation.",d:"Multimodal AR coaching for interviews with confidence assessment and adaptive feedback.",tech:["Unity","Python","TensorFlow","LLMs"]},
+ {t:"Comprehensive AR platform",y:"2024, Bluechip Infocorp",group:"Internship",big:"4-in-1 AR",col:"#8fe3be",media:"",code:"",demo:"",
+  role:"Built the C# interaction logic, overlays and transitions.",d:"One Unity app combining four Vuforia target types with head- and world-locked guidance.",tech:["Unity","Vuforia","C#"]},
+ {t:"VR interior design",y:"2024, personal project",group:"Personal",big:"Redecorate",col:"#ff9a7a",media:"",code:"",demo:"",
+  role:"Solo build.",d:"Walk through a room in your browser and rearrange its furniture.",tech:["Unity","WebGL"]},
+ {t:"AR + IoT controller",y:"2024, personal project",group:"Personal",big:"Point & switch",col:"#9fd3ff",media:"",code:"",demo:"",
+  role:"Solo build.",d:"Point your phone at a real appliance and switch it through AR.",tech:["Unity","AR Foundation","IoT"]}
+];
+const levels=[
+ ["L1","2022 – 2026","B.Tech ICT, Marwadi University","ICIDS 2025 paper, three patent applications, IEEE leadership."],
+ ["L2","2024","Unity AR developer intern, Bluechip Infocorp","Built and deployed AR apps with Unity and Vuforia."],
+ ["L3","2025","Development intern, Metaverse911","VR with AI agents: Convai, Gemini, three.js, Meta SDK."],
+ ["L4","2026","Research intern, IIT Guwahati","Built CHAYAN, now accepted at VISAPP 2027."],
+ ["L5","2026 – now","MSc CS (AR/VR), Trinity College Dublin","Graphics, XR, real-time animation and rendering. IEEE Vice Chair.",1]
+];
+const skills=["Unity","C#","Unreal Engine 5","Meta Quest","Meta SDK","MRTK","AR Foundation","Vuforia","WebGL","three.js","Python","Gemini API","Convai","TensorFlow","PyTorch","COLMAP","OpenCV","OpenGL","GLSL","C++","Blender","Maya"];
+const extraLines=["Psst, try flipping a project card!","Fun fact: I'm wearing my favourite headset right now.","Drag me around, I don't mind!","I can talk about frame selection for hours. Ask me!","Did you know my paper drops over 90% of video frames?"];
+/* ===== END OF CONTENT ===== */
 
-            <!-- Tab Content -->
-            <div>
-                <!-- Professional Experience -->
-                <div id="tab-experience" class="tab-content active space-y-6">
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-white">Development Intern</h3>
-                            <span class="text-sm font-medium text-gray-400">05/2025 - 07/2025</span>
-                        </div>
-                        <p class="text-md text-blue-400 font-medium mt-1">Metaverse911, Noida</p>
-                        <ul class="mt-3 list-disc list-inside text-gray-300 space-y-2 ml-4">
-                            <li>Led development of an independent AI chatbot using three.js and Gemini API.</li>
-                            <li>Worked on live projects integrating VR with AI for real-world industry clients.</li>
-                            <li>Explored and implemented Meta All-in-One SDK for immersive environments.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-white">Unity AR Developer Intern</h3>
-                            <span class="text-sm font-medium text-gray-400">05/2024 - 07/2024</span>
-                        </div>
-                        <p class="text-md text-blue-400 font-medium mt-1">Bluechip Infocorp, Rajkot</p>
-                        <ul class="mt-3 list-disc list-inside text-gray-300 space-y-2 ml-4">
-                            <li>Developed and deployed 3 AR applications using Unity & Vuforia across WebGL.</li>
-                            <li>Mastered C# scripting and animation workflows in the Unity engine.</li>
-                        </ul>
-                    </div>
-                </div>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-                <!-- Research & Patents -->
-                <div id="tab-research" class="tab-content hidden space-y-4">
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <h4 class="text-lg font-semibold text-blue-400">Accepted Paper</h4>
-                        <p class="mt-1 text-gray-300">Augmented Reality-Based Support System for Automotive Assembly Using Unity and Vuforia. (Accepted at ICIDS 2025, to be published in Springer).</p>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <h4 class="text-lg font-semibold text-blue-400">Patents (Filed)</h4>
-                        <ul class="mt-2 list-disc list-inside text-gray-300 space-y-1 ml-4">
-                            <li>AR Training Simulations for Railway Staff</li>
-                            <li>Digital Lamp (Diya) Lighting Circuit</li>
-                            <li>Smart AR Typing Trainer Keyboard</li>
-                        </ul>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <h4 class="text-lg font-semibold text-blue-400">Review Papers</h4>
-                        <ul class="mt-2 list-disc list-inside text-gray-300 space-y-1 ml-4">
-                            <li>VocalSwap: A Review of StarGANv2-VC for Singer-to-Singer Voice Replacement</li>
-                            <li>Integrating Augmented Reality and Machine Learning Using YOLOV3 and ARKit</li>
-                        </ul>
-                    </div>
-                </div>
+/* projects: flip cards + filter */
+const deck=document.getElementById('deck'),tabs=document.getElementById('tabs');
+const draw=g=>{deck.innerHTML=projects.filter(p=>g==="All"||p.group===g).map(p=>{
+ const m=p.media?(/\.(mp4|webm)$/i.test(p.media)?`<video src="${esc(p.media)}" autoplay muted loop playsinline></video>`:`<img src="${esc(p.media)}" alt="" loading="lazy">`):`<span>${esc(p.big)}</span>`;
+ const l=[p.demo&&`<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>`,p.code&&`<a href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>`].filter(Boolean).join('');
+ return `<button type="button" class="flip" aria-label="${esc(p.t)}: show details"><div class="inner">
+  <div class="face front"><div class="cov" style="background:${p.col}">${m}<span class="tap">flip me</span></div><div class="lab"><h3>${esc(p.t)}</h3><small>${esc(p.y)}</small></div></div>
+  <div class="face back"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="role">My part: ${esc(p.role)}</p>${l?`<div class="lk">${l}</div>`:''}<ul>${p.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></button>`}).join('')};
+tabs.innerHTML=["All","MSc","Research","Internship","Personal"].map((g,i)=>`<button type="button" data-g="${g}" aria-pressed="${i===0}">${g}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.g)});
+deck.addEventListener('click',e=>{if(e.target.closest('a'))return;const f=e.target.closest('.flip');if(f){f.classList.toggle('on');f.setAttribute('aria-label',f.querySelector('h3').textContent+(f.classList.contains('on')?': hide details':': show details'))}});
+draw("All");
+document.getElementById('lv').innerHTML=levels.map(([n,w,t,d,now])=>`<li class="rv${now?' now':''}"><span class="n">${n}</span><div><small>${esc(w)}</small><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+document.getElementById('skills').innerHTML=skills.map(s=>`<span>${esc(s)}</span>`).join('');
 
-                <!-- Certifications (NEW CONTENT) -->
-                <div id="tab-certifications" class="tab-content hidden space-y-6">
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-blue-400">Unity Essentials Pathway</h3>
-                            <span class="text-sm font-medium text-gray-400">Jan 2024</span>
-                        </div>
-                        <p class="text-md text-gray-300 font-medium mt-1">Issued by <span class="text-white">Unity</span></p>
-                        <a href="https://www.credly.com/badges/e425cf2e-2080-406c-a552-4859b5629a07/linked_in_profile" target="_blank" class="text-sm text-blue-500 hover:text-blue-400 mt-2 inline-block">View Credential &rarr;</a>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-blue-400">VR and 360 Video Production</h3>
-                            <span class="text-sm font-medium text-gray-400">Jan 2024</span>
-                        </div>
-                        <p class="text-md text-gray-300 font-medium mt-1">Issued by <span class="text-white">Coursera</span></p>
-                        <a href="https://coursera.org/share/e4e3b8575218a8c80134e94b3d3e01d6" target="_blank" class="text-sm text-blue-500 hover:text-blue-400 mt-2 inline-block">View Credential &rarr;</a>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-blue-400">Introduction to Augmented Reality and ARCore</h3>
-                            <span class="text-sm font-medium text-gray-400">Dec 2023</span>
-                        </div>
-                        <p class="text-md text-gray-300 font-medium mt-1">Issued by <span class="text-white">Coursera</span></p>
-                        <a href="https://www.coursera.org/account/accomplishments/records/WV9C62CLCW2H" target="_blank" class="text-sm text-blue-500 hover:text-blue-400 mt-2 inline-block">View Credential &rarr;</a>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-600/50 transition-colors">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-blue-400">Postman API Fundamentals Student Expert</h3>
-                            <span class="text-sm font-medium text-gray-400">Feb 2024</span>
-                        </div>
-                        <p class="text-md text-gray-300 font-medium mt-1">Issued by <span class="text-white">Postman</span></p>
-                        <a href="https://api.badgr.io/public/assertions/rrblBJVNQfGGpSxtmhve-g?identity__email=nandini.lashkari119699%40marwadiuniversity.ac.in" target="_blank" class="text-sm text-blue-500 hover:text-blue-400 mt-2 inline-block">View Credential &rarr;</a>
-                    </div>
-                </div>
+/* guide: speech bubble with typing */
+const bub=document.getElementById('bubble');let typer;
+const say=t=>{clearInterval(typer);if(calm){bub.textContent=t;return}let i=0;bub.innerHTML='<span class="car"></span>';typer=setInterval(()=>{i++;bub.innerHTML=esc(t.slice(0,i))+'<span class="car"></span>';if(i>=t.length){clearInterval(typer);bub.innerHTML=esc(t)}},24)};
+let xi=0;bub.addEventListener('click',()=>{say(extraLines[xi++%extraLines.length]);hop();try{if(av.duration)av.currentTime=Math.random()*av.duration}catch(_){}});
 
-                <!-- Volunteer Leadership -->
-                <div id="tab-volunteer" class="tab-content hidden space-y-6">
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-white">Chair SSR</h3>
-                            <span class="text-sm font-medium text-gray-400">02/2025 - Present</span>
-                        </div>
-                        <p class="text-md text-blue-400 font-medium">IEEE Gujarat Section</p>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-white">Campus Outreach Officer [COO]</h3>
-                            <span class="text-sm font-medium text-gray-400">01/2025 - Present</span>
-                        </div>
-                        <p class="text-md text-blue-400 font-medium">10X Coding Ninjas Club, Marwadi University</p>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-xl font-semibold text-white">Tech Lead</h3>
-                            <span class="text-sm font-medium text-gray-400">07/2022 - 11/2024</span>
-                        </div>
-                        <p class="text-md text-blue-400 font-medium">Circuitology Club, Marwadi University</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+/* avatar reactions */
+const av=document.getElementById('avatar'),hopper=document.getElementById('hopper'),stage=document.getElementById('stage'),disc=document.getElementById('disc');
+/* the avatar's animation is one long clip with several moves: loop it, and jump to a different part for each chapter */
+const moveAt=i=>{try{const d=av.duration||0;if(d>0){av.currentTime=(i*d/6)%d;av.play()}}catch(_){}};
+const hop=()=>{if(calm)return;hopper.classList.remove('hop');void hopper.offsetWidth;hopper.classList.add('hop')};
+const backup="/_blob/265c3cd968d766132c6182003bf833b9";
+av.addEventListener('error',()=>{if(backup.indexOf('AVATAR_')<0&&av.src.indexOf(backup)<0)av.src=backup;else stage.classList.add('nomodel')});
+av.addEventListener('load',()=>{stage.classList.remove('nomodel');stage.classList.toggle('noar',!av.canActivateAR&&matchMedia('(hover:hover)').matches);hop();moveAt(Math.max(cur,0))});
 
-        <!-- Contact Section -->
-        <section id="contact" class="section-content py-16 text-center">
-            <h2 class="text-4xl font-bold text-white mb-4">Connect with Me</h2>
-            <p class="text-lg max-w-2xl mx-auto mb-10 text-gray-400">Let's discuss immersive technology, collaborations, or new opportunities. Feel free to reach out directly.</p>
-            <div class="flex justify-center items-center flex-wrap gap-8">
-                <a href="mailto:nlashkari30@gmail.com" class="text-xl font-medium text-blue-400 hover:text-blue-300 transition-colors border-b-2 border-blue-600/50 pb-1">nlashkari30@gmail.com</a>
-                <!-- GitHub Link Added -->
-                <a href="https://github.com/NandiniLashkari" target="_blank" class="text-xl font-medium text-blue-400 hover:text-blue-300 transition-colors border-b-2 border-blue-600/50 pb-1">GitHub Profile</a>
-                <a href="https://linkedin.com/in/nandini-lashkari-861197252" target="_blank" class="text-xl font-medium text-blue-400 hover:text-blue-300 transition-colors border-b-2 border-blue-600/50 pb-1">LinkedIn Profile</a>
-                <span class="text-xl font-medium text-gray-500 hidden sm:inline">|</span>
-                <span class="text-xl font-medium text-gray-300">+91 7990972897</span>
-            </div>
-        </section>
+/* chapters */
+const chaps=[...document.querySelectorAll('.chap')],dots=document.getElementById('dots');
+dots.innerHTML=chaps.map((c,i)=>`<a href="#${c.id}" aria-label="Chapter ${i+1}"></a>`).join('');
+let cur=-1;
+const go=i=>{if(i===cur)return;cur=i;const c=chaps[i];
+ document.body.style.backgroundColor=c.dataset.c;document.documentElement.style.setProperty('--ch',c.dataset.c);
+ document.body.classList.toggle('dark',!!c.dataset.dark);
+ [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+ av.cameraOrbit=`${c.dataset.turn}deg 84deg auto`;disc.style.transform=`scale(${1+i*.04}) translateX(${(i%2?-1:1)*3}%)`;
+ say(c.dataset.say);hop();moveAt(i);if(c.id==='c6')boom()};
+const vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+chaps.forEach(c=>vis.observe(c));
+const pick=()=>{const mid=innerHeight*.5;let best=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<mid)best=i});go(best);
+ const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick();
 
-    </main>
+/* count-up numbers */
+const nums=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nums.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s;if(calm){el.textContent=n+s;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(n=>nums.observe(n));
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800 text-gray-500 relative z-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
-            <p>&copy; 2025 Nandini Lashkari | Interactive SPA Portfolio</p>
-        </div>
-    </footer>
+/* confetti finale */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let fired=false;
+function boom(){if(fired||calm)return;fired=true;cv.width=innerWidth;cv.height=innerHeight;const cols=["#9fd3ff","#8fe3be","#ffe17d","#cdbcff","#ffb3c4","#ffffff"];
+ const ps=Array.from({length:140},()=>({x:innerWidth*.7,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6}));
+ let t=0;const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});if(++t<150)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)};tick()}
 
-    <!-- Project Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div id="modal-content" class="bg-gray-800 w-full max-w-3xl rounded-xl shadow-2xl border border-blue-500/50 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center p-6 border-b border-gray-700">
-                <h3 id="modal-title" class="text-3xl font-bold text-blue-400">Project Title</h3>
-                <button id="close-modal" class="text-gray-400 hover:text-white text-3xl font-light leading-none transition-colors">&times;</button>
-            </div>
-            <div class="p-6">
-                <p id="modal-description" class="text-gray-300 text-lg mb-6"></p>
-                
-                <!-- Demo Links -->
-                <div class="flex flex-wrap gap-4 mb-8">
-                    <!-- Note: Links are disabled until you provide a URL -->
-                    <a id="modal-demo-link" href="#" target="_blank" class="modal-link inline-block bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors opacity-50 pointer-events-none" title="Link not yet provided">
-                        Live Demo / Video Link
-                    </a>
-                    <a id="modal-repo-link" href="#" target="_blank" class="modal-link inline-block bg-gray-700 text-gray-100 font-semibold px-5 py-2 rounded-lg hover:bg-gray-600 transition-colors opacity-50 pointer-events-none" title="Link not yet provided">
-                        GitHub / Source
-                    </a>
-                </div>
-
-                <h4 class="text-xl font-semibold text-white mb-4 border-l-4 border-blue-500 pl-3">Key Technologies:</h4>
-                <div id="modal-tech" class="flex flex-wrap gap-3">
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // --- Three.js Background Logic ---
-            let scene, camera, renderer, particles, mesh;
-            const container = document.getElementById('three-bg');
-            let mouseX = 0, mouseY = 0;
-            const windowHalfX = window.innerWidth / 2;
-            const windowHalfY = window.innerHeight / 2;
-
-            function initThree() {
-                scene = new THREE.Scene();
-                camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-                camera.position.z = 50;
-
-                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                renderer.setSize(window.innerWidth, window.innerHeight);
-                renderer.setClearColor(0x000000, 0); // Transparent background
-                container.appendChild(renderer.domElement);
-
-                // 1. Create Particle Field
-                const geometry = new THREE.BufferGeometry();
-                const vertices = [];
-                const particleCount = 1500;
-                
-                for (let i = 0; i < particleCount; i++) {
-                    const x = (Math.random() - 0.5) * 400;
-                    const y = (Math.random() - 0.5) * 400;
-                    const z = (Math.random() - 0.5) * 400;
-                    vertices.push(x, y, z);
-                }
-
-                geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-
-                const material = new THREE.PointsMaterial({
-                    color: 0x00F2F7, // Electric Cyan
-                    size: 0.5,
-                    transparent: true,
-                    opacity: 0.8,
-                    sizeAttenuation: true
-                });
-
-                particles = new THREE.Points(geometry, material);
-                scene.add(particles);
-
-                // 2. Create Wireframe Mesh (Dodecahedron)
-                const dodecahedronGeometry = new THREE.DodecahedronGeometry(25, 0); // Size 25
-                const wireframeMaterial = new THREE.LineBasicMaterial({
-                    color: 0x00F2F7, // Electric Cyan
-                    linewidth: 1,
-                    transparent: true,
-                    opacity: 0.5
-                });
-                
-                const wireframe = new THREE.WireframeGeometry(dodecahedronGeometry);
-                mesh = new THREE.LineSegments(wireframe, wireframeMaterial);
-                scene.add(mesh);
-                mesh.position.set(0, 0, 0);
-                
-                document.addEventListener('mousemove', onDocumentMouseMove, false);
-                window.addEventListener('resize', onWindowResize, false);
-                
-                animateThree();
-            }
-
-            function onDocumentMouseMove(event) {
-                mouseX = (event.clientX - windowHalfX) * 0.2;
-                mouseY = (event.clientY - windowHalfY) * 0.2;
-            }
-
-            function onWindowResize() {
-                const width = window.innerWidth;
-                const height = window.innerHeight;
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-                renderer.setSize(width, height);
-            }
-
-            function animateThree() {
-                requestAnimationFrame(animateThree);
-                
-                particles.rotation.x += 0.0001;
-                particles.rotation.y += 0.0002;
-                
-                if (mesh) {
-                    mesh.rotation.x += 0.001;
-                    mesh.rotation.y += 0.0005;
-                    mesh.rotation.z += 0.0008;
-                }
-                
-                camera.position.x += (mouseX - camera.position.x) * 0.005;
-                camera.position.y += (-mouseY - camera.position.y) * 0.005;
-                camera.lookAt(scene.position);
-
-                renderer.render(scene, camera);
-            }
-
-            // Check if THREE is loaded before initializing
-            if (typeof THREE !== 'undefined') {
-                initThree();
-            }
-            
-            // --- Project Modal Data & Logic ---
-            const projectData = {
-                // IMPORTANT: Replace '#' with your actual Google Drive / Demo URL and GitHub URL
-                'ai-bot': {
-                    title: 'AI InterviewBot',
-                    description: 'Developed a realistic virtual interview environment to help students prepare effectively. The system features a 3D avatar and integrates with the Gemini API to generate dynamic, context-aware questions based on the user\'s resume. It includes features to simulate a strict, real-world interview experience to build user confidence and response skills.',
-                    tech: ['Unity 3D', 'C#', 'Gemini API', 'three.js', 'WebGL'],
-                    demoUrl: '#', // Placeholder: Replace with AI InterviewBot Demo URL
-                    repoUrl: 'https://github.com/NandiniLashkari'  // Placeholder: Replace with AI InterviewBot GitHub URL
-                },
-                'ar-iot': {
-                    title: 'AR + IOT Controller',
-                    description: 'This project merges the physical and digital worlds by allowing users to control IOT-enabled appliances in real-time using an Augmented Reality interface. By pointing a device at an appliance, users can access digital commands overlaid on their physical space, turning simple interactions into a futuristic and intuitive experience.',
-                    tech: ['Unity 3D', 'C#', 'Vuforia', 'AR', 'IOT', 'Python'],
-                    demoUrl: '#', // Placeholder: Replace with AR + IOT Demo URL
-                    repoUrl: 'https://github.com/NandiniLashkari'  // Placeholder: Replace with AR + IOT GitHub URL
-                },
-                'vr-design': {
-                    title: 'VR Interior Design Application',
-                    description: 'Created an immersive, VR-style walkthrough using Unity WebGL. This project simulates real-time interior customization, allowing users to move freely within a virtual space, and explore and modify layouts, furniture, and materials effortlessly, providing a powerful tool for visualization.',
-                    tech: ['Unity 3D', 'WebGL', 'C#', 'VR', 'Blender'],
-                    demoUrl: '#', // Placeholder: Replace with VR Interior Design Demo URL
-                    repoUrl: 'https://github.com/NandiniLashkari'  // Placeholder: Replace with VR Interior Design GitHub URL
-                },
-                'ar-app': {
-                    title: 'Comprehensive AR Platform',
-                    description: 'Designed and built a single, unified platform that integrates all four major types of Augmented Reality (e.g., Model Targets, Area Target) with a seamless UI using Unity and Vuforia.',
-                    tech: ['Unity 3D', 'C#', 'Vuforia', 'AR Foundation', 'Area Target', 'Model Target'],
-                    demoUrl: '#', // Placeholder: Replace with AR Platform Demo URL
-                    repoUrl: 'https://github.com/NandiniLashkari'  // Placeholder: Replace with AR Platform GitHub URL
-                }
-            };
-
-            const modal = document.getElementById('project-modal');
-            const closeModalBtn = document.getElementById('close-modal');
-            const modalTitle = document.getElementById('modal-title');
-            const modalDescription = document.getElementById('modal-description');
-            const modalTech = document.getElementById('modal-tech');
-            const modalDemoLink = document.getElementById('modal-demo-link');
-            const modalRepoLink = document.getElementById('modal-repo-link');
-
-            document.querySelectorAll('.open-modal').forEach(button => {
-                button.addEventListener('click', () => {
-                    const projectId = button.dataset.project;
-                    const data = projectData[projectId];
-
-                    modalTitle.textContent = data.title;
-                    modalDescription.textContent = data.description;
-                    
-                    // Set Links and handle disabled state
-                    const setLinkState = (element, url) => {
-                        element.href = url;
-                        if (url === '#') {
-                            element.classList.add('opacity-50', 'pointer-events-none');
-                            element.title = 'Link not yet provided';
-                        } else {
-                            element.classList.remove('opacity-50', 'pointer-events-none');
-                            element.title = '';
-                        }
-                    };
-
-                    setLinkState(modalDemoLink, data.demoUrl);
-                    setLinkState(modalRepoLink, data.repoUrl); // Use project-specific or general GitHub URL
-
-                    modalTech.innerHTML = '';
-                    data.tech.forEach(techName => {
-                        const techEl = document.createElement('span');
-                        techEl.className = 'bg-blue-600/20 text-blue-300 px-4 py-1.5 rounded-lg font-mono text-sm border border-blue-700';
-                        techEl.textContent = techName;
-                        modalTech.appendChild(techEl);
-                    });
-
-                    modal.classList.remove('hidden');
-                });
-            });
-
-            const closeModal = () => {
-                modal.classList.add('hidden');
-            };
-
-            closeModalBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal();
-                }
-            });
-
-            // --- Tab & Navigation Logic ---
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const targetId = btn.dataset.target;
-                    
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    
-                    tabContents.forEach(content => {
-                        if ('#' + content.id === targetId) {
-                            content.classList.remove('hidden');
-                            content.classList.add('active');
-                        } else {
-                            content.classList.add('hidden');
-                            content.classList.remove('active');
-                        }
-                    });
-                });
-            });
-
-            if (tabBtns.length > 0) {
-                const initialTarget = tabBtns[0].dataset.target;
-                document.querySelector(initialTarget).classList.remove('hidden');
-                tabBtns[0].classList.add('active');
-            }
-
-            const sections = document.querySelectorAll('.section-content');
-            const navLinks = document.querySelectorAll('.nav-link:not(.mobile)');
-            const mobileNavLinks = document.querySelectorAll('.nav-link.mobile');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            
-            const updateActiveNav = () => {
-                let currentSection = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    if (window.scrollY >= sectionTop - 100) { 
-                        currentSection = section.id;
-                    }
-                });
-
-                navLinks.forEach(link => {
-                    link.classList.remove('active-nav');
-                    if (link.dataset.section === currentSection) {
-                        link.classList.add('active-nav');
-                    }
-                });
-                
-                mobileNavLinks.forEach(link => {
-                    link.classList.remove('active-nav');
-                    if (link.dataset.section === currentSection) {
-                        link.classList.add('active-nav');
-                    }
-                });
-            };
-
-            window.addEventListener('scroll', updateActiveNav);
-            updateActiveNav(); 
-
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const targetId = link.getAttribute('href');
-                    document.querySelector(targetId).scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    
-                    if (link.classList.contains('mobile')) {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenuBtn.querySelectorAll('svg')[0].classList.remove('hidden');
-                        mobileMenuBtn.querySelectorAll('svg')[1].classList.add('hidden');
-                    }
-                });
-            });
-            
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-                mobileMenuBtn.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
-            });
-        });
-    </script>
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nlashkari30@gmail.com');cp.textContent='Copied!'}catch(_){cp.textContent='Select to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
 </body>
 </html>
