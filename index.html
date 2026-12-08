@@ -60,8 +60,8 @@ a{color:inherit}
 model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
 .nomodel model-viewer{display:none}
 .stub{display:none;position:absolute;inset:0;place-items:center;font:900 90px Archivo,sans-serif;font-stretch:125%}.nomodel .stub{display:grid}
-.bubble{position:absolute;top:13%;left:6%;right:6%;margin:0 auto;max-width:330px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px;font:400 21px/1.3 "Patrick Hand",cursive;box-shadow:5px 5px 0 var(--ink);z-index:2;min-height:62px;cursor:pointer}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;width:22px;height:22px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.bubble{position:absolute;top:20%;left:3%;right:auto;margin:0;max-width:300px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px;font:400 21px/1.3 "Patrick Hand",cursive;box-shadow:5px 5px 0 var(--ink);z-index:2;min-height:62px;cursor:pointer}
+.bubble::after{content:"";position:absolute;right:-13px;top:26px;width:22px;height:22px;background:var(--paper);border-right:2.5px solid var(--ink);border-top:2.5px solid var(--ink);transform:rotate(45deg)}
 .bubble .car{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .arbtn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);min-height:46px;padding:0 20px;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:800 15px Archivo,sans-serif;font-stretch:110%;box-shadow:4px 4px 0 var(--ink);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
@@ -76,14 +76,14 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 .rv{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.3,.4,1)}
 .in .rv{opacity:1;transform:none}
 .in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}
-@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;height:52svh;top:0;z-index:5;background:var(--ch);transition:background-color .8s}.chs{grid-row:2}.chap{min-height:auto;padding:56px 20px 70px}.hopper{inset:72px 34% 10px 6%}.bubble{top:78px;left:auto;right:12px;margin:0;width:44%;max-width:none;font-size:16px;padding:10px 12px;min-height:0;border-radius:16px;box-shadow:3px 3px 0 var(--ink)}.bubble::after{left:-9px;bottom:auto;top:22px;width:16px;height:16px;border-right:0;border-bottom:2.5px solid var(--ink);border-left:2.5px solid var(--ink);transform:rotate(45deg)}.disc{width:min(52%,260px);left:6%}.ground{left:20%;width:30%}.poke,.arhint{display:none!important}.arbtn{left:auto;right:12px;transform:none;bottom:12px;min-height:40px;padding:0 14px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;height:52svh;top:0;z-index:5;background:var(--ch);transition:background-color .8s}.chs{grid-row:2}.chap{min-height:auto;padding:56px 20px 70px}.hopper{inset:72px 34% 10px 6%}.bubble{top:78px;left:auto;right:12px;margin:0;width:44%;max-width:none;font-size:16px;padding:10px 12px;min-height:0;border-radius:16px;box-shadow:3px 3px 0 var(--ink)}.bubble::after{left:-9px;right:auto;bottom:auto;top:22px;width:16px;height:16px;border-right:0;border-top:0;border-bottom:2.5px solid var(--ink);border-left:2.5px solid var(--ink);transform:rotate(45deg)}.disc{width:min(52%,260px);left:6%}.ground{left:20%;width:30%}.poke,.arhint{display:none!important}.arbtn{left:auto;right:12px;transform:none;bottom:12px;min-height:40px;padding:0 14px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}}
 </style>
 <main class="story">
 <div class="stage" id="stage" aria-hidden="true">
-  <div class="disc" id="disc"></div><div class="ground"></div>
+  <div class="disc" id="disc"></div>
   <div class="hopper" id="hopper">
     <!-- Your avatar: assets/avatar.glb -->
-    <model-viewer id="avatar" ar-placement="floor" ar-scale="fixed" disable-pan min-camera-orbit="-Infinity 84deg auto" max-camera-orbit="Infinity 84deg auto" src="assets/avatar.glb" alt="" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" autoplay camera-orbit="0deg 84deg auto" field-of-view="26deg" interpolation-decay="120" shadow-intensity="0"><button slot="ar-button" class="arbtn" type="button">See me in your room</button></model-viewer>
+    <model-viewer id="avatar" ar-placement="floor" ar-scale="fixed" disable-pan min-camera-orbit="-Infinity 84deg auto" max-camera-orbit="Infinity 84deg auto" src="assets/avatar.glb" alt="" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" autoplay camera-orbit="0deg 84deg auto" field-of-view="26deg" interpolation-decay="120" shadow-intensity="1" shadow-softness="0.8"><button slot="ar-button" class="arbtn" type="button">See me in your room</button></model-viewer>
     <div class="stub">NL</div>
   </div>
   <div class="bubble" id="bubble" title="Click me"></div>
